@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Events</h1>
+
+  <section class="panel">
+    <h2>Add an event</h2>
+    <form id="create-form">
+      <label>
+        Name
+        <input type="text" name="name" required>
+      </label>
+      <label>
+        Date
+        <input type="date" name="date" required>
+      </label>
+      <label>
+        Location
+        <input type="text" name="location" required>
+      </label>
+      <label>
+        Status
+        <select name="status" required>
+          <option value="scheduled">scheduled</option>
+          <option value="cancelled">cancelled</option>
+          <option value="completed">completed</option>
+        </select>
+      </label>
+      <button type="submit">Add event</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Find events</h2>
+    <div class="controls">
+      <label>
+        Search by name
+        <input type="search" id="search" placeholder="Event name">
+      </label>
+
+      <fieldset id="status-filters">
+        <legend>Filter by status</legend>
+        <label><input type="checkbox" value="scheduled"> scheduled</label>
+        <label><input type="checkbox" value="cancelled"> cancelled</label>
+        <label><input type="checkbox" value="completed"> completed</label>
+      </fieldset>
+
+      <label>
+        Sort by date
+        <select id="sort">
+          <option value="none">Unsorted</option>
+          <option value="asc">Earliest first</option>
+          <option value="desc">Latest first</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <main id="dashboard" aria-live="polite">
+    <p class="status">Loading events&hellip;</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
